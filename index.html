@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090817">
 <meta name="description" content="Dossier de Douzh, démon de la Résonance.">
-<title>Douzh | Résonance</title>
+<title>Douzh · Archives de la Résonance</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,15 +17,72 @@ body:before,body:after{content:"";position:fixed;inset:-20%;pointer-events:none;
 main{width:min(1080px,90%);margin:auto}.hero{min-height:78vh;display:grid;place-items:center;text-align:center;padding:90px 0 70px;position:relative}.hero:before{content:"";position:absolute;width:min(620px,90vw);aspect-ratio:1;border:1px solid rgba(182,156,255,.18);border-radius:50%;box-shadow:0 0 90px rgba(149,115,255,.15),inset 0 0 90px rgba(131,217,239,.08);animation:pulse 7s ease-in-out infinite}.hero:after{content:"";position:absolute;width:min(470px,72vw);aspect-ratio:1;border:1px dashed rgba(131,217,239,.24);border-radius:50%;animation:spin 48s linear infinite}@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 130px rgba(149,115,255,.24)}}@keyframes spin{to{transform:rotate(360deg)}}.hero-content{position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--cyan);font-weight:800}.hero h1{font:600 clamp(48px,10vw,94px)/1.1 Cinzel,serif;margin:20px 0;color:#f5efff;text-shadow:0 0 35px #a88aff70}.hero p{color:var(--muted);max-width:620px;margin:0 auto 28px}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:8px 17px;color:#d7caff;background:#17132d99;font-size:12px;letter-spacing:.08em}
 section{padding:42px 0 66px;scroll-margin-top:90px}.section-title{font:600 clamp(25px,4vw,36px) Cinzel,serif;margin:0 0 10px}.section-intro{color:var(--muted);margin:0 0 25px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{padding:26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(35,28,66,.82),rgba(12,20,39,.84));box-shadow:0 18px 55px #0003;position:relative;overflow:hidden}.card:after{content:"";position:absolute;width:170px;height:170px;right:-90px;top:-95px;border:1px solid #a88aff35;border-radius:50%;box-shadow:0 0 0 18px #a88aff08,0 0 0 38px #a88aff06}.card h3{font:600 19px Cinzel,serif;color:#d9ccff;margin:0 0 12px}.card p{margin:0;color:#d0cbe0}.label{display:block;color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:7px}.value{font-size:17px;font-weight:700}.objective{border-left:2px solid var(--violet);padding-left:17px;margin:17px 0}.project{background:linear-gradient(135deg,rgba(35,28,66,.92),rgba(11,31,48,.9));border-color:#9c8bdf55}.project-mark{font:600 12px Cinzel,serif;letter-spacing:.25em;color:var(--cyan);margin-bottom:13px}.project h3{font-size:25px}.project ul{padding-left:20px;color:#d0cbe0}.project li{margin:8px 0}.power-card{padding:23px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(35,28,66,.82),rgba(12,20,39,.84))}.power-card h3{font:600 19px Cinzel,serif;color:#d9ccff;margin:0 0 12px}.stats{display:flex;flex-wrap:wrap;gap:8px}.stat{font-size:12px;padding:6px 10px;border-radius:99px;border:1px solid #83d9ef55;background:#83d9ef12;color:#bdefff}.stat.down{border-color:#d49bff55;background:#d49bff12;color:#e0c8ff}.power-card p{color:#d0cbe0;margin:0 0 13px}footer{text-align:center;padding:35px 15px 50px;color:#9189aa;font-size:12px;border-top:1px solid var(--line)}
 @media(max-width:700px){.nav{align-items:flex-start;gap:12px;flex-direction:column}.navlinks{gap:15px;flex-wrap:wrap}.hero{min-height:68vh}.grid{grid-template-columns:1fr}.card{padding:22px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+/* Refonte des archives : identité visuelle et rubriques interactives */
+:root{--violet:#b8a4ff;--cyan:#8ce5f4;--line:rgba(177,154,255,.32)}
+body{background:radial-gradient(ellipse at 12% 18%,#47306d55,transparent 34%),radial-gradient(ellipse at 90% 50%,#124b6550,transparent 36%),linear-gradient(145deg,#080714,#101126 52%,#071722);background-attachment:fixed}
+body:before{opacity:.45;filter:blur(1px)}
+.nav{box-shadow:0 12px 40px #0006;gap:18px}
+.brand{font-size:13px;text-shadow:0 0 18px #b69cff55}
+.navlinks{gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{padding:8px 11px;border:1px solid transparent;border-radius:99px;transition:.25s}
+.navlinks a:hover{color:#fff;border-color:#a88aff66;background:#a88aff16;transform:translateY(-2px)}
+.hero{min-height:82vh}
+.hero:before{border-color:#b8a4ff44;box-shadow:0 0 100px #a88aff24,inset 0 0 100px #83d9ef13}
+.hero:after{border-color:#8ce5f455}
+.hero-content{animation:rise-in 1s both}
+.hero h1{letter-spacing:.08em;background:linear-gradient(110deg,#fff,#d7caff 45%,#9eeaff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.tag{box-shadow:0 0 25px #a88aff22,inset 0 0 15px #a88aff12}
+.hero-scroll{margin-top:42px;font-size:10px;letter-spacing:.25em;color:#a9a0c9;animation:scroll-pulse 2.2s ease-in-out infinite}
+.hero-scroll span{display:block;font-size:22px;color:var(--cyan)}
+section{padding:54px 0 72px}
+.section-title{color:#e5dcff;text-shadow:0 0 24px #a88aff35}
+.section-intro{max-width:720px}
+#identite .grid{gap:14px}
+#identite .card{min-height:132px;display:flex;flex-direction:column;justify-content:center;transition:transform .3s,border-color .3s,box-shadow .3s}
+#identite .card:hover,.card:hover{transform:translateY(-5px);border-color:#9bdfffa0;box-shadow:0 20px 55px #0006,0 0 24px #9a8bff18}
+.card{backdrop-filter:blur(10px)}
+.card h3{color:#ded3ff}
+.value{color:#f4f0ff}
+#ambitions .card{padding:34px;background:linear-gradient(130deg,#241b45df,#102d40df);border-color:#a998e35c}
+.objective{border-color:var(--cyan);padding:4px 0 4px 18px}
+.archives{position:relative}
+.archives-heading{text-align:center;margin-bottom:32px}
+.archives-heading .section-intro{margin:0 auto}
+.archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.archive-card{border:1px solid #aa9be65c;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#251d46e8,#0d2639ed);box-shadow:0 18px 48px #0005;transition:transform .3s,border-color .3s,box-shadow .3s;scroll-margin-top:100px}
+.archive-card:hover{transform:translateY(-5px);border-color:#9deaffaa;box-shadow:0 22px 55px #0007,0 0 28px #8ce5f41a}
+.archive-card summary{min-height:155px;list-style:none;cursor:pointer;padding:24px;display:grid;grid-template-columns:58px 1fr auto;grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:16px;position:relative}
+.archive-card summary::-webkit-details-marker{display:none}
+.archive-icon{grid-row:1/3;width:58px;height:58px;display:grid;place-items:center;border:1px solid #a99ae477;border-radius:17px;background:linear-gradient(145deg,#b69cff22,#83d9ef12);color:#c8bcff;font-size:27px;box-shadow:0 0 24px #a88aff1c}
+.archive-name{font:600 23px Cinzel,serif;color:#e4dcff}
+.archive-sub{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#9eabc6}
+.archive-plus{grid-column:3;grid-row:1/3;color:var(--cyan);font-size:24px;transition:transform .3s}
+.archive-card[open] .archive-plus{transform:rotate(45deg)}
+.archive-content{border-top:1px solid #aa9be644;padding:22px 25px 25px;animation:rise-in .35s both}
+.archive-content p{margin:0 0 17px;color:#d4d0e7}
+.empty-note{padding:12px 15px;border-radius:10px;border:1px dashed #9f91d866;background:#a88aff0b;color:#aaa5c5;font-size:12px}
+footer{background:#070914aa;letter-spacing:.12em}
+@keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes scroll-pulse{50%{opacity:.55;transform:translateY(5px)}}
+@media(max-width:700px){.navlinks{justify-content:flex-start}.archive-grid{grid-template-columns:1fr}.archive-card summary{min-height:130px}.hero{min-height:72vh}}
+@media(prefers-reduced-motion:reduce){.hero-content,.hero-scroll,.archive-content{animation:none!important}}
+
 </style>
 </head>
 <body>
-<header class="nav"><a class="brand" href="#accueil">DOUZH · RÉSONANCE</a><nav class="navlinks" aria-label="Navigation principale"><a href="#identite">Identité</a><a href="#ambitions">Ambitions</a><a href="#codex">Codex des pouvoirs</a></nav></header>
+<header class="nav"><a class="brand" href="#accueil">DOUZH · RÉSONANCE</a><nav class="navlinks" aria-label="Navigation principale"><a href="#identite">Identité</a><a href="#ambitions">Ambitions</a><a href="#katanas">Katanas</a><a href="#entrainements">Entraînements</a><a href="#patrouilles">Patrouilles</a><a href="#spheres">Sphères</a></nav></header>
 <main>
-<section class="hero" id="accueil"><div class="hero-content"><div class="eyebrow">Dossier démoniaque · Pouvoir de la Résonance</div><h1>Douzh</h1><p>Un démon guidé par l'étude des vibrations, la recherche et la volonté de progresser au sein de l'Ordre.</p><span class="tag">DÉMON DE LA RÉSONANCE</span></div></section>
+<section class="hero" id="accueil"><div class="hero-content"><div class="eyebrow">Archives démoniaques · Ordre de la Résonance</div><h1>Douzh</h1><p>Un espace consacré à mon parcours, mes activités et mon évolution au sein de l’Ordre démoniaque.</p><span class="tag">✦ DÉMON DE LA RÉSONANCE ✦</span><div class="hero-scroll">EXPLORER LES ARCHIVES <span>↓</span></div></div></section>
 <section id="identite"><h2 class="section-title">Identité</h2><p class="section-intro">Présentation actuelle de mon parcours.</p><div class="grid"><article class="card"><span class="label">Nom</span><div class="value">Douzh</div></article><article class="card"><span class="label">Pouvoir</span><div class="value">Résonance</div></article><article class="card"><span class="label">Rang</span><div class="value">Rang C</div></article><article class="card"><span class="label">Sphère actuelle</span><div class="value">Aucune pour l'instant</div></article><article class="card"><span class="label">Orientation souhaitée</span><div class="value">Rejoindre la Sphère Formatrice</div></article><article class="card"><span class="label">Excellence</span><div class="value">Excellence n°4 — Kotogo Jin</div></article><article class="card"><span class="label">Co-Gérant</span><div class="value">Aucun</div></article></div></section>
 <section id="ambitions"><h2 class="section-title">Ambitions</h2><p class="section-intro">Les objectifs que je souhaite atteindre.</p><article class="card"><div class="objective"><span class="label">Objectif principal</span><div class="value">Devenir Excellence et continuer à servir le Maître, en faisant honneur à son nom.</div></div><div class="objective"><span class="label">Objectif à venir</span><div class="value">Intégrer la Sphère Formatrice</div></div><p>Je souhaite m'investir sérieusement, apprendre auprès des membres expérimentés et faire mes preuves par mon implication, mes initiatives et la qualité de mes projets.</p></article></section>
 
-<section id="codex"><h2 class="section-title">Codex des pouvoirs sanguinaires</h2><p class="section-intro">Les particularités des différentes voies démoniaques.</p><div class="grid"><article class="power-card"><h3>Sombre Éclair</h3><p>Les démons de cette voie se distinguent par leur grande rapidité.</p></article><article class="power-card"><h3>Acide</h3><p>Les démons de l'Acide sont rapides, mais leur force physique est légèrement moindre.</p></article><article class="power-card"><h3>Glace</h3><p>Les démons de la Glace sont plus résistants et plus puissants, mais leur vitesse est réduite.</p></article><article class="power-card"><h3>Flamme Spectrale</h3><p>Les démons de la Flamme Spectrale disposent d'une force accrue et d'une meilleure résistance, au prix d'une légère perte de vitesse.</p></article><article class="power-card"><h3>Ronce</h3><p>Les démons de la Ronce possèdent une résistance et une force légèrement supérieures, mais sont un peu moins rapides.</p></article><article class="power-card"><h3>Résonance</h3><p>Les démons de la Résonance bénéficient d'une force et d'une résistance légèrement supérieures, mais leur vitesse est un peu réduite.</p></article></div></section>
+<section class="archives" id="archives"><div class="archives-heading"><span class="eyebrow">Registre personnel</span><h2 class="section-title">Mes archives</h2><p class="section-intro">Retrouvez les différentes rubriques de mon parcours. Sélectionnez une archive pour la consulter.</p></div>
+<div class="archive-grid">
+<details class="archive-card" id="katanas"><summary><span class="archive-icon">⚔</span><span class="archive-name">Katanas</span><span class="archive-sub">Arsenal & équipements</span><span class="archive-plus">＋</span></summary><div class="archive-content"><p>Cette rubrique rassemble les katanas et les informations liées à mon équipement.</p><div class="empty-note">Aucun katana renseigné pour le moment.</div></div></details>
+<details class="archive-card" id="entrainements"><summary><span class="archive-icon">✧</span><span class="archive-name">Entraînements</span><span class="archive-sub">Progression & exercices</span><span class="archive-plus">＋</span></summary><div class="archive-content"><p>Le suivi de mes entraînements et de ma progression au sein de l’Ordre.</p><div class="empty-note">Aucun entraînement ajouté pour le moment.</div></div></details>
+<details class="archive-card" id="patrouilles"><summary><span class="archive-icon">⌖</span><span class="archive-name">Patrouilles</span><span class="archive-sub">Rapports & missions</span><span class="archive-plus">＋</span></summary><div class="archive-content"><p>Les patrouilles effectuées et les rapports associés seront regroupés ici.</p><div class="empty-note">Aucune patrouille renseignée pour le moment.</div></div></details>
+<details class="archive-card" id="spheres"><summary><span class="archive-icon">◈</span><span class="archive-name">Sphères</span><span class="archive-sub">Ordre & responsabilités</span><span class="archive-plus">＋</span></summary><div class="archive-content"><p>Cette rubrique permettra de suivre mon intégration, mes activités et mon évolution au sein des Sphères.</p><div class="empty-note">Sphère actuelle : aucune pour l’instant.</div></div></details>
+</div></section>
 </main><footer>DOUZH · DOSSIER DE LA RÉSONANCE</footer>
 </body></html>
