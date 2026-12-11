@@ -163,9 +163,112 @@ body:after{
 footer{border-top-color:#a9df594d}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
 
+
+/* Fond immersif : nappes d’acide, reflets corrosifs et bulles */
+body{position:relative;isolation:isolate;background:#061005!important}
+.acid-backdrop{
+ position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 50% 50%,#16320c 0%,#091707 56%,#030803 100%);
+}
+.acid-liquid{
+ position:absolute;inset:-5%;width:110%;height:110%;opacity:.9;
+ filter:saturate(1.35) contrast(1.08);
+ animation:acid-current 24s ease-in-out infinite alternate;
+}
+.acid-backdrop:before{
+ content:"";position:absolute;inset:-18%;
+ background:
+  radial-gradient(ellipse at 14% 30%,#a7f12f66 0 5%,transparent 28%),
+  radial-gradient(ellipse at 86% 60%,#7edb1e55 0 7%,transparent 31%),
+  radial-gradient(ellipse at 48% 100%,#baff3f55 0 9%,transparent 42%),
+  repeating-radial-gradient(ellipse at 50% 50%,transparent 0 34px,#d8ff7c17 36px 38px,transparent 41px 80px);
+ filter:blur(16px) saturate(1.5);mix-blend-mode:screen;opacity:.72;
+ animation:acid-pulse 13s ease-in-out infinite alternate;
+}
+.acid-backdrop:after{
+ content:"";position:absolute;inset:0;
+ background:
+  linear-gradient(115deg,transparent 0 22%,#dfff8c12 34%,transparent 43% 65%,#a4ff4814 74%,transparent 83%),
+  radial-gradient(ellipse at 50% 0%,transparent 30%,#020802aa 100%);
+ opacity:.8;mix-blend-mode:screen;
+}
+.acid-bubble{
+ position:absolute;display:block;border-radius:50%;
+ border:2px solid #dfff9b88;
+ background:radial-gradient(circle at 34% 28%,#f4ffc477 0 5%,#b6f84a44 18%,#62bd1c12 52%,transparent 72%);
+ box-shadow:inset -8px -10px 24px #b8ff3930,0 0 22px #a5f14b55;
+ animation:acid-rise 13s ease-in-out infinite;
+}
+.bubble-a{width:72px;height:72px;left:8%;bottom:-90px}
+.bubble-b{width:34px;height:34px;left:26%;bottom:-60px;animation-delay:-5s;animation-duration:17s}
+.bubble-c{width:110px;height:110px;right:9%;bottom:-130px;animation-delay:-8s;animation-duration:19s}
+.bubble-d{width:48px;height:48px;right:30%;bottom:-80px;animation-delay:-3s;animation-duration:15s}
+.bubble-e{width:25px;height:25px;left:65%;bottom:-50px;animation-delay:-10s;animation-duration:16s}
+.bubble-f{width:58px;height:58px;left:44%;bottom:-90px;animation-delay:-6s;animation-duration:21s}
+@keyframes acid-current{0%{transform:translate3d(-1.5%,0,0) scale(1.02)}100%{transform:translate3d(1.5%,-1%,0) scale(1.07)}}
+@keyframes acid-pulse{0%{transform:rotate(-4deg) scale(.96);opacity:.45}100%{transform:rotate(4deg) scale(1.08);opacity:.85}}
+@keyframes acid-rise{0%{transform:translateY(0) scale(.72);opacity:0}12%{opacity:.8}75%{opacity:.55}100%{transform:translateY(-115vh) scale(1.12);opacity:0}}
+.nav,.card,.archive-card,#ambitions .card{
+ backdrop-filter:blur(11px);
+}
+.card,.power-card,.archive-card{
+ background:linear-gradient(145deg,rgba(17,34,11,.72),rgba(4,16,6,.79))!important;
+}
+#ambitions .card{background:linear-gradient(130deg,rgba(31,59,15,.78),rgba(8,28,8,.82))!important}
+@media(prefers-reduced-motion:reduce){
+ .acid-liquid,.acid-backdrop:before,.acid-bubble{animation:none!important}
+}
+
 </style>
 </head>
 <body>
+<div class="acid-backdrop" aria-hidden="true">
+  <svg class="acid-liquid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="acidFlow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#baff48"/>
+        <stop offset=".38" stop-color="#72d51e"/>
+        <stop offset=".72" stop-color="#2b8a13"/>
+        <stop offset="1" stop-color="#102d0a"/>
+      </linearGradient>
+      <radialGradient id="acidGlow">
+        <stop offset="0" stop-color="#eaff8c" stop-opacity=".9"/>
+        <stop offset=".42" stop-color="#9eea36" stop-opacity=".48"/>
+        <stop offset="1" stop-color="#4eaa19" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="acidRipple" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency=".012 .026" numOctaves="3" seed="17" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="42" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="acidSoft"><feGaussianBlur stdDeviation="22"/></filter>
+    </defs>
+    <rect width="1600" height="1000" fill="#071006"/>
+    <g opacity=".82" filter="url(#acidSoft)">
+      <ellipse cx="180" cy="210" rx="340" ry="250" fill="url(#acidGlow)"/>
+      <ellipse cx="1420" cy="420" rx="390" ry="300" fill="url(#acidGlow)"/>
+      <ellipse cx="820" cy="980" rx="700" ry="270" fill="url(#acidGlow)"/>
+    </g>
+    <g filter="url(#acidRipple)" opacity=".72">
+      <path d="M-90 760 C120 620 230 690 390 760 S690 875 850 770 S1120 620 1280 735 S1510 850 1690 690 L1690 1100 L-90 1100Z" fill="url(#acidFlow)"/>
+      <path d="M-40 0 C70 80 20 170 100 230 S190 340 90 415 L-40 470Z" fill="url(#acidFlow)" opacity=".72"/>
+      <path d="M1410 -30 C1320 90 1510 150 1420 245 S1350 340 1515 410 L1660 440 L1660 -30Z" fill="url(#acidFlow)" opacity=".66"/>
+    </g>
+    <g fill="url(#acidGlow)" opacity=".9">
+      <circle cx="250" cy="540" r="155"/><circle cx="1280" cy="175" r="190"/>
+      <circle cx="980" cy="710" r="130"/><circle cx="550" cy="120" r="95"/>
+    </g>
+    <g fill="none" stroke="#dcff8a" stroke-opacity=".55">
+      <circle cx="240" cy="520" r="36" stroke-width="4"/><circle cx="240" cy="520" r="52" stroke-width="2" opacity=".55"/>
+      <circle cx="1260" cy="220" r="48" stroke-width="4"/><circle cx="1260" cy="220" r="66" stroke-width="2" opacity=".55"/>
+      <circle cx="1000" cy="650" r="25" stroke-width="3"/><circle cx="1000" cy="650" r="39" stroke-width="2" opacity=".5"/>
+      <circle cx="640" cy="390" r="18" stroke-width="3"/><circle cx="640" cy="390" r="30" stroke-width="1.5" opacity=".5"/>
+    </g>
+  </svg>
+  <span class="acid-bubble bubble-a"></span><span class="acid-bubble bubble-b"></span>
+  <span class="acid-bubble bubble-c"></span><span class="acid-bubble bubble-d"></span>
+  <span class="acid-bubble bubble-e"></span><span class="acid-bubble bubble-f"></span>
+</div>
 <header class="nav"><a class="brand" href="#accueil">DOUZH · ACIDE</a><nav class="navlinks" aria-label="Navigation principale"><a href="#identite">Identité</a><a href="#ambitions">Ambitions</a><a href="#katanas">Katanas</a><a href="#entrainements">Entraînements</a><a href="#patrouilles">Patrouilles</a><a href="#spheres">Sphères</a></nav></header>
 <main>
 <section class="hero" id="accueil"><div class="hero-content"><div class="eyebrow">Archives démoniaques · Pouvoir de l’Acide</div><h1>Douzh</h1><p>Un espace consacré à mon parcours, mes activités et mon évolution au sein de l’Ordre démoniaque.</p><span class="tag">✦ DÉMON DE L’ACIDE ✦</span><div class="hero-scroll">EXPLORER LES ARCHIVES <span>↓</span></div></div></section>
