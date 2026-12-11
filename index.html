@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090817">
-<meta name="description" content="Dossier de Douzh, démon de la Résonance.">
-<title>Douzh · Archives de la Résonance</title>
+<meta name="description" content="Dossier de Douzh, démon de l’Acide.">
+<title>Douzh · Archives de l’Acide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -68,13 +68,108 @@ footer{background:#070914aa;letter-spacing:.12em}
 @media(max-width:700px){.navlinks{justify-content:flex-start}.archive-grid{grid-template-columns:1fr}.archive-card summary{min-height:130px}.hero{min-height:72vh}}
 @media(prefers-reduced-motion:reduce){.hero-content,.hero-scroll,.archive-content{animation:none!important}}
 
+
+/* Identité visuelle du pouvoir de l’Acide */
+:root{
+ --bg:#071108;
+ --panel:rgba(18,34,17,.84);
+ --line:rgba(166,224,83,.34);
+ --violet:#b7ed62;
+ --cyan:#d8ff80;
+ --text:#f0f8e8;
+ --muted:#bac9ae;
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% 18%,#5f8f2f55,transparent 34%),
+  radial-gradient(ellipse at 88% 55%,#a7d93633,transparent 36%),
+  linear-gradient(145deg,#050b07,#101c0b 52%,#07140a);
+ background-attachment:fixed;
+}
+body:before,body:after{
+ inset:-20%;
+ transform:none;
+ background-image:
+  radial-gradient(circle at 18% 28%,#d6ff8a2c 0 2px,transparent 4px),
+  radial-gradient(circle at 68% 66%,#a9ef4b35 0 4px,transparent 6px),
+  radial-gradient(circle at 84% 22%,#f0ffb02a 0 3px,transparent 5px);
+ background-size:190px 230px,270px 290px,330px 260px;
+ animation:acid-bubbles 23s linear infinite;
+}
+body:after{
+ opacity:.45;
+ background-image:
+  radial-gradient(circle,transparent 0 8px,#d2ff7930 9px 10px,transparent 11px),
+  radial-gradient(circle,transparent 0 14px,#9cda4c26 15px 16px,transparent 17px);
+ background-size:170px 190px,260px 230px;
+ animation-duration:34s;
+ animation-direction:reverse;
+}
+@keyframes acid-bubbles{
+ from{background-position:0 0,30px 260px,100px 100px}
+ to{background-position:0 -520px,30px -320px,100px -420px}
+}
+.brand{color:#d8ff9a;text-shadow:0 0 18px #a7df4e66}
+.navlinks a:hover{border-color:#b9f45e77;background:#a6e34b18}
+.hero:before{
+ border-color:#c4f27a55;
+ box-shadow:0 0 100px #a5e74b30,inset 0 0 100px #d5ff8020;
+}
+.hero:after{border-color:#d6ff8066}
+.hero h1{
+ background:linear-gradient(110deg,#fff,#e4ffc0 45%,#adf05b);
+ background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.eyebrow,.label,.project-mark,.archive-plus{color:#d7ff82}
+.tag{
+ color:#e4ffb4;
+ border-color:#b7e96b77;
+ background:#15250cbb;
+ box-shadow:0 0 25px #a8e64b22,inset 0 0 15px #b7ee5718;
+}
+.card,.power-card,.archive-card{
+ border-color:#a9df5960;
+ background:linear-gradient(145deg,rgba(30,52,19,.9),rgba(8,22,10,.91));
+}
+.card:after{
+ border-color:#c4f27a45;
+ box-shadow:0 0 0 18px #a8e64b0d,0 0 0 38px #a8e64b08;
+}
+.card h3,.archive-name,.section-title{color:#e5f7c9}
+.value{color:#f4ffe8}
+.objective{border-color:#c5f36d}
+#ambitions .card{
+ background:linear-gradient(130deg,#263f19ed,#10230fed);
+ border-color:#b8e96575;
+}
+.archive-card:hover,#identite .card:hover,.card:hover{
+ border-color:#d5ff83bb;
+ box-shadow:0 20px 55px #0007,0 0 24px #a8e64b22;
+}
+.archive-icon{
+ border-color:#bce96c88;
+ background:linear-gradient(145deg,#b7ed6228,#d8ff8012);
+ color:#ddffa0;
+ box-shadow:0 0 24px #a8e64b20;
+}
+.archive-content{border-top-color:#a9df5955}
+.empty-note{
+ border-color:#b5e76a88;
+ background:#a8e64b12;
+ color:#d5e6bf;
+}
+.hero-scroll{color:#c6d9a8}
+.hero-scroll span{color:#d7ff82}
+footer{border-top-color:#a9df594d}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
+
 </style>
 </head>
 <body>
-<header class="nav"><a class="brand" href="#accueil">DOUZH · RÉSONANCE</a><nav class="navlinks" aria-label="Navigation principale"><a href="#identite">Identité</a><a href="#ambitions">Ambitions</a><a href="#katanas">Katanas</a><a href="#entrainements">Entraînements</a><a href="#patrouilles">Patrouilles</a><a href="#spheres">Sphères</a></nav></header>
+<header class="nav"><a class="brand" href="#accueil">DOUZH · ACIDE</a><nav class="navlinks" aria-label="Navigation principale"><a href="#identite">Identité</a><a href="#ambitions">Ambitions</a><a href="#katanas">Katanas</a><a href="#entrainements">Entraînements</a><a href="#patrouilles">Patrouilles</a><a href="#spheres">Sphères</a></nav></header>
 <main>
-<section class="hero" id="accueil"><div class="hero-content"><div class="eyebrow">Archives démoniaques · Ordre de la Résonance</div><h1>Douzh</h1><p>Un espace consacré à mon parcours, mes activités et mon évolution au sein de l’Ordre démoniaque.</p><span class="tag">✦ DÉMON DE LA RÉSONANCE ✦</span><div class="hero-scroll">EXPLORER LES ARCHIVES <span>↓</span></div></div></section>
-<section id="identite"><h2 class="section-title">Identité</h2><p class="section-intro">Présentation actuelle de mon parcours.</p><div class="grid"><article class="card"><span class="label">Nom</span><div class="value">Douzh</div></article><article class="card"><span class="label">Pouvoir</span><div class="value">Résonance</div></article><article class="card"><span class="label">Rang</span><div class="value">Rang C</div></article><article class="card"><span class="label">Sphère actuelle</span><div class="value">Aucune pour l'instant</div></article><article class="card"><span class="label">Orientation souhaitée</span><div class="value">Rejoindre la Sphère Formatrice</div></article><article class="card"><span class="label">Excellence</span><div class="value">Excellence n°4 — Kotogo Jin</div></article><article class="card"><span class="label">Co-Gérant</span><div class="value">Aucun</div></article></div></section>
+<section class="hero" id="accueil"><div class="hero-content"><div class="eyebrow">Archives démoniaques · Pouvoir de l’Acide</div><h1>Douzh</h1><p>Un espace consacré à mon parcours, mes activités et mon évolution au sein de l’Ordre démoniaque.</p><span class="tag">✦ DÉMON DE L’ACIDE ✦</span><div class="hero-scroll">EXPLORER LES ARCHIVES <span>↓</span></div></div></section>
+<section id="identite"><h2 class="section-title">Identité</h2><p class="section-intro">Présentation actuelle de mon parcours.</p><div class="grid"><article class="card"><span class="label">Nom</span><div class="value">Douzh</div></article><article class="card"><span class="label">Pouvoir</span><div class="value">Acide</div></article><article class="card"><span class="label">Rang</span><div class="value">Rang C</div></article><article class="card"><span class="label">Sphère actuelle</span><div class="value">Aucune pour l'instant</div></article><article class="card"><span class="label">Orientation souhaitée</span><div class="value">Rejoindre la Sphère Formatrice</div></article><article class="card"><span class="label">Excellence</span><div class="value">Excellence n°4 — Kotogo Jin</div></article><article class="card"><span class="label">Co-Gérant</span><div class="value">Aucun</div></article></div></section>
 <section id="ambitions"><h2 class="section-title">Ambitions</h2><p class="section-intro">Les objectifs que je souhaite atteindre.</p><article class="card"><div class="objective"><span class="label">Objectif principal</span><div class="value">Devenir Excellence et continuer à servir le Maître, en faisant honneur à son nom.</div></div><div class="objective"><span class="label">Objectif à venir</span><div class="value">Intégrer la Sphère Formatrice</div></div><p>Je souhaite m'investir sérieusement, apprendre auprès des membres expérimentés et faire mes preuves par mon implication, mes initiatives et la qualité de mes projets.</p></article></section>
 
 <section class="archives" id="archives"><div class="archives-heading"><span class="eyebrow">Registre personnel</span><h2 class="section-title">Mes archives</h2><p class="section-intro">Retrouvez les différentes rubriques de mon parcours. Sélectionnez une archive pour la consulter.</p></div>
@@ -84,5 +179,5 @@ footer{background:#070914aa;letter-spacing:.12em}
 <details class="archive-card" id="patrouilles"><summary><span class="archive-icon">⌖</span><span class="archive-name">Patrouilles</span><span class="archive-sub">Rapports & missions</span><span class="archive-plus">＋</span></summary><div class="archive-content"><p>Les patrouilles effectuées et les rapports associés seront regroupés ici.</p><div class="empty-note">Aucune patrouille renseignée pour le moment.</div></div></details>
 <details class="archive-card" id="spheres"><summary><span class="archive-icon">◈</span><span class="archive-name">Sphères</span><span class="archive-sub">Ordre & responsabilités</span><span class="archive-plus">＋</span></summary><div class="archive-content"><p>Cette rubrique permettra de suivre mon intégration, mes activités et mon évolution au sein des Sphères.</p><div class="empty-note">Sphère actuelle : aucune pour l’instant.</div></div></details>
 </div></section>
-</main><footer>DOUZH · DOSSIER DE LA RÉSONANCE</footer>
+</main><footer>DOUZH · DOSSIER DE L’ACIDE</footer>
 </body></html>
